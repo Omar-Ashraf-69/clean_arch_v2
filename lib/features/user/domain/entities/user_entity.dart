@@ -6,7 +6,7 @@ class UserEntity {
   final String lastName;
   final String email;
   final String phone;
-  final Address address;
+  final AddressEntity address;
 
   UserEntity({
     required this.id,

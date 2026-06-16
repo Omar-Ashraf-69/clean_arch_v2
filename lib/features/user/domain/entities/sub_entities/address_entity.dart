@@ -1,4 +1,4 @@
-class Address {
+class AddressEntity {
   final String city;
-  Address({required this.city});
+  AddressEntity({required this.city});
 }
