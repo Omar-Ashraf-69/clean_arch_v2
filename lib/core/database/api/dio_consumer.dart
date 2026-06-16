@@ -1,5 +1,6 @@
 import 'package:clean_arch_v2/core/database/api/api_consumer.dart';
 import 'package:clean_arch_v2/core/database/api/end_points.dart';
+import 'package:clean_arch_v2/core/errors/expentions.dart';
 import 'package:dio/dio.dart';
 
 class DioConsumer extends ApiConsumer {
@@ -25,12 +26,16 @@ class DioConsumer extends ApiConsumer {
     data,
     Map<String, dynamic>? quearyParam,
   }) async {
-    final response = await dio.get(
-      path,
-      data: data,
-      queryParameters: quearyParam,
-    );
-    return response.data;
+    try {
+      final response = await dio.get(
+        path,
+        data: data,
+        queryParameters: quearyParam,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      handleDioException(e);
+    }
   }
 
   @override
@@ -39,7 +44,7 @@ class DioConsumer extends ApiConsumer {
     data,
     Map<String, dynamic>? quearyParam,
     bool isFormData = false,
-  })async{
+  }) async {
     throw UnimplementedError();
   }
 
@@ -49,7 +54,7 @@ class DioConsumer extends ApiConsumer {
     data,
     Map<String, dynamic>? quearyParam,
     bool isFormData = false,
-  }) async{
+  }) async {
     throw UnimplementedError();
   }
 
@@ -59,7 +64,7 @@ class DioConsumer extends ApiConsumer {
     data,
     Map<String, dynamic>? quearyParam,
     bool isFormData = false,
-  }) async{
+  }) async {
     throw UnimplementedError();
   }
 }

@@ -4,6 +4,6 @@ class ErrorModel {
 
   ErrorModel({required this.status, required this.errorMessage});
   factory ErrorModel.fromJson(Map jsonData) {
-    return ErrorModel(errorMessage: "Unkown errrrrrror", status: 400);
+    return ErrorModel(errorMessage: jsonData["message"], status: 404);
   }
 }
